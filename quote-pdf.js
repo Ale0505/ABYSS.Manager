@@ -22,21 +22,21 @@ function downloadDoc(k,id){
  function next(){footer();d.addPage();header(false)}
  function room(h){if(y+h>267)next()}
  function para(t,size=10,color=ink){if(!t)return;for(const p of wrap(t,174,size)){room(6);text(p,18,y,size,color);y+=5.5}}
- function tablehead(){room(12);d.setFillColor(sand);d.rect(18,y,174,10,'F');text('PRODUCTO / DESCRIPCIÓN',21,y+6.5,8,muted,'left','helvetica','bold');text('UD.',126,y+6.5,8,muted,'center','helvetica','bold');text('PRECIO UNIT.',158,y+6.5,8,muted,'right','helvetica','bold');text('IMPORTE',189,y+6.5,8,muted,'right','helvetica','bold');y+=10}
+ function tablehead(){room(12);d.setFillColor(sand);d.rect(18,y,174,10,'F');text('PRODUCTO / DESCRIPCIÓN',21,y+6.5,8,muted,'left','helvetica','bold');text('UD.',112,y+6.5,8,muted,'center','helvetica','bold');text('PRECIO UNIT.',140,y+6.5,8,muted,'right','helvetica','bold');text('DTO.',164,y+6.5,8,muted,'right','helvetica','bold');text('IMPORTE',189,y+6.5,8,muted,'right','helvetica','bold');y+=10}
  header(true);if(!quote)para('Documento no fiscal · pendiente de emisión',9,muted);
  if(s.legal)para([s.legal,s.nif,s.address].filter(Boolean).join(' · '),9,muted);
  text('PREPARADO PARA',18,y,8,bronze,'left','helvetica','bold');y+=7;para(x.name,14);para([x.nif,x.address,x.email,x.phone].filter(Boolean).join(' · '),9,muted);y+=6;
  const lines=x.lines||[];tablehead();
  if(!lines.length){y+=6;para(x.items||'Sin desglose disponible');para('Importe histórico sin detalle de precios unitarios.',9,muted)}
  for(const l of lines){
- const name=wrap(l.name||'Producto',96,10,'bold'),detail=wrap([l.color,l.size,l.notes].filter(Boolean).join(' · '),96,9).filter(Boolean);const rows=[...name.map(t=>[t,true]),...detail.map(t=>[t,false])];
+ const name=wrap(l.name||'Producto',82,10,'bold'),detail=wrap([l.color,l.size,l.notes].filter(Boolean).join(' · '),82,9).filter(Boolean);const rows=[...name.map(t=>[t,true]),...detail.map(t=>[t,false])];
  const height=8+rows.length*5;if(y+Math.min(height,190)>267){next();tablehead()}
- let first=true;for(const [t,bold] of rows){if(y+10>267){next();tablehead();}const baseline=y+6;text(t,21,baseline,bold?10:9,bold?ink:muted,'left','helvetica',bold?'bold':'normal');if(first){text(l.qty,126,baseline,10,ink,'center');text(fmt(l.price),158,baseline,10,ink,'right');text(fmt(N(l.qty)*N(l.price)),189,baseline,10,ink,'right');first=false;}y+=5;}
+ let first=true;for(const [t,bold] of rows){if(y+10>267){next();tablehead();}const baseline=y+6;text(t,21,baseline,bold?10:9,bold?ink:muted,'left','helvetica',bold?'bold':'normal');if(first){text(l.qty,112,baseline,10,ink,'center');text(fmt(l.price),140,baseline,10,ink,'right');text(lineDiscount(l)?(l.discountType==='%'?N(l.discountValue)+' %':fmt(lineDiscount(l))):'—',164,baseline,9,muted,'right');text(fmt(lineNet(l)),189,baseline,10,ink,'right');first=false;}y+=5;}
  y+=4;line(18,y,192,y);y+=3;
  }
- y+=8;room(65);
+ y+=8;room(80);
  function sum(label,value){text(label,105,y,10,muted);text(fmt(value),189,y,10,ink,'right');y+=7}
- if(lines.length){sum('Subtotal',x.subtotal??lines.reduce((a,l)=>a+N(l.qty)*N(l.price),0));if(N(x.discount))sum('Descuento'+(x.discountType==='%'?' ('+x.discountValue+' %)':''),-N(x.discount));if(N(x.shipping))sum('Envío',x.shipping);if(x.base!=null&&x.igic!=null){sum('Base imponible',x.base);sum('IGIC ('+N(x.tax)+' %)',x.igic)}}
+ if(lines.length){sum('Subtotal',x.subtotal??lines.reduce((a,l)=>a+N(l.qty)*N(l.price),0));if(N(x.individualDiscount))sum('Descuentos individuales',-N(x.individualDiscount));if(N(x.discount))sum('Descuento general'+(x.discountType==='%'?' ('+x.discountValue+' %)':''),-N(x.discount));if(N(x.shipping))sum('Envío',x.shipping);if(x.base!=null&&x.igic!=null){sum('Base imponible',x.base);sum('IGIC ('+N(x.tax)+' %)',x.igic)}}
  line(102,y-3,192,y-3,bronze);d.setFillColor(sand);d.rect(102,y,90,16,'F');text('TOTAL',106,y+10,10,ink,'left','helvetica','bold');text(fmt(x.total),188,y+11,19,ink,'right','times','bold');y+=26;
  const terms=[x.delivery?'Entrega: '+x.delivery:'',x.method?'Forma de pago: '+x.method:'',x.taxMode?'Impuestos: '+x.taxMode:'',x.terms,x.notes].filter(Boolean);
  if(terms.length){room(16);text('CONDICIONES COMERCIALES',18,y,9,bronze,'left','helvetica','bold');y+=5;line(18,y,192,y);y+=7;for(const t of terms)para(t,9,muted)}
