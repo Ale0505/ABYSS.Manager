@@ -26,3 +26,45 @@ dialog[open]{animation:pop .35s var(--ease)}dialog[open]::backdrop{animation:fad
 @media(min-width:1101px){main{grid-template-columns:240px 1fr;max-width:1500px;margin:12px auto;padding:0 16px}header{max-width:1500px;margin:12px auto}aside{position:sticky;top:100px}}
 @media(max-width:700px){header{top:max(6px,var(--sat))}aside{padding-bottom:max(12px,var(--sab));backdrop-filter:blur(16px);-webkit-overflow-scrolling:touch;scrollbar-width:none}aside::-webkit-scrollbar{display:none}aside button{flex:0 0 auto;scroll-snap-align:center}dialog{width:100vw;max-height:94vh;margin:auto 0 0;border-radius:26px 26px 0 0}dialog[open]{animation:sheet .4s var(--ease)}@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Pulido de app v2.3 ===== */
+body{background:radial-gradient(1100px 520px at 85% -8%,#e8dece99,transparent 60%),radial-gradient(800px 480px at -10% 30%,#cdbca433,transparent 60%),var(--cream)}
+body.dark{background:radial-gradient(1000px 520px at 85% -8%,#68533c33,transparent 60%),var(--cream)}
+article{border:0;background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 94%,var(--sand)));box-shadow:0 1px 0 #fff inset,0 10px 34px #68533c14;border-radius:28px}
+body.dark article{box-shadow:0 10px 34px #0006}
+article h2{font-size:21px}
+button{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button.primary{background:linear-gradient(135deg,#7a6247,#a68c65)!important;box-shadow:0 8px 20px #68533c40;border-radius:16px}
+.hero{border-radius:32px;position:relative}
+.hero:after{content:'';position:absolute;inset:-40% -10% auto auto;width:300px;height:300px;background:radial-gradient(#ffffff33,transparent 65%);pointer-events:none}
+.hero h1{font-size:clamp(30px,5vw,46px)}
+/* navegación */
+aside{padding:8px}aside button{padding:11px 14px;border-radius:16px;font-weight:500}
+aside button.active{background:linear-gradient(135deg,#7a6247,#a68c65)!important}
+/* feeds: eventos y avisos */
+.feed>p{display:none}
+.feed .notice,.feed .event{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);animation:slide .5s var(--ease) both;margin:0}
+.feed .notice:last-child,.feed .event:last-child{border-bottom:0}
+.feed>*:nth-child(2){animation-delay:.05s}.feed>*:nth-child(3){animation-delay:.1s}.feed>*:nth-child(4){animation-delay:.15s}.feed>*:nth-child(5){animation-delay:.2s}.feed>*:nth-child(n+6){animation-delay:.25s}
+@keyframes slide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.nic{flex:0 0 40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--sand);color:var(--bronze);font-size:17px}
+body.dark .nic{background:#3b342c}
+.ntx{flex:1;line-height:1.35;overflow-wrap:anywhere}
+.warn .nic{background:#f4e2db;color:#a84e48}body.dark .warn .nic{background:#4a2f2b}
+.evdate{flex:0 0 48px;height:52px;border-radius:16px;background:linear-gradient(160deg,#7a6247,#a68c65);color:#fffdf8;display:grid;place-content:center;text-align:center;line-height:1;box-shadow:0 6px 14px #68533c33}
+.evdate b{font:21px Georgia,serif}.evdate small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:3px}
+#view>article.notice{display:flex;align-items:center;gap:14px;padding:16px 18px;position:relative}
+#view>article.notice:before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--bronze)}
+#view>article.warn:before{background:#c0675f}
+/* tarjetas de registros */
+[data-record]{border-radius:26px}
+.quicknav button{border-radius:22px;transition:transform .25s var(--ease),box-shadow .25s}.quicknav button:active{transform:scale(.93)}
+.dayplan{border-radius:24px}
+@media(max-width:700px){
+ main{margin-bottom:130px}
+ aside{left:12px;right:12px;bottom:calc(10px + var(--sab));border-radius:28px;border:1px solid var(--line);padding:8px;background:color-mix(in srgb,var(--paper) 82%,transparent)!important;box-shadow:0 14px 40px #68533c30;animation:dock .7s var(--ease) both}
+ @keyframes dock{from{transform:translateY(120%)}to{transform:none}}
+ .welcome h1{font-size:44px}
+}
