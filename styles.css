@@ -153,3 +153,33 @@ body.dark .qstatus[data-status="Rechazado"],body.dark .qstatus[data-status="Venc
 @keyframes qenter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:370px){.qhead{padding:10px}.qdoc{width:28px;height:34px}.qidentity h2{font-size:18px}.qstatus{font-size:9px;padding:4px 5px}.qsummary>strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.qcard,.qfold,.qchevron{animation:none!important;transition:none!important}}
+
+/* V3.1 — shared editor layout, scoped to native modal */
+#modal{position:fixed;inset:0;margin:auto!important;width:min(680px,calc(100% - 32px))!important;max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);height:auto;padding:0!important;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 70px #211f1c40;box-sizing:border-box;font:inherit;scroll-padding-top:80px;scroll-padding-bottom:90px}
+#modal::backdrop{background:#211f1c65;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#modal[open]{animation:editorEnter .3s cubic-bezier(.22,.8,.24,1) both}
+@keyframes editorEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#modal>form{margin:0;padding:0 20px;min-width:0;color:inherit}
+#modal>form>h2:first-child{position:sticky;top:0;z-index:3;margin:0 -20px 16px;padding:20px;background:var(--paper);border-bottom:1px solid var(--line);font-size:25px;line-height:1.2}
+#modal .field{margin:0 0 14px;min-width:0}
+#modal label{font-size:12px;font-weight:600;opacity:.85;margin:0 0 6px;line-height:1.4}
+#modal :is(input,select,textarea,button){font-family:inherit;color:inherit;box-sizing:border-box;max-width:100%;min-width:0}
+#modal :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;min-height:44px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:block}
+#modal :is(.field input,.field select,.field textarea,form>select){width:100%}
+#modal form>select{margin-bottom:14px}
+#modal textarea{min-height:90px;resize:vertical}
+#modal input[type=checkbox]{accent-color:#a68c65;width:22px;height:22px;min-height:0;flex:none;margin:0}
+#modal button{min-height:42px;padding:9px 13px;border-radius:12px;font-size:14px;white-space:normal}
+#modal .row{gap:8px;align-items:center}
+#modal .row>div{min-width:0}
+#modal #taskedit>.row{display:grid;grid-template-columns:24px minmax(0,1fr) 42px;gap:8px;margin:8px 0}
+#modal #taskedit input[data-taskname]{width:100%}
+#modal #taskedit input:checked+input{ text-decoration:line-through;opacity:.65 }
+#modal #taskedit button{padding:0}
+#modal :is(.lineeditor,.commercialtotal,#lineform){background:var(--cream);border-color:var(--line);padding:14px;overflow-wrap:anywhere}
+#modal .commercialtotal h2{border-top:1px solid var(--line);padding-top:12px;margin-bottom:0}
+#modal>form>.row:last-child{position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:1px solid var(--line);margin:18px -20px 0;padding:12px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#modal>form>.row:last-child button{width:100%;min-height:46px}
+#modal [hidden]{display:none!important}
+@media(max-width:700px){#modal{width:calc(100% - 20px)!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 12px);border-radius:22px}#modal>form{padding:0 14px}#modal>form>h2:first-child{margin:0 -14px 14px;padding:16px 14px;font-size:23px}#modal>form>.row:last-child{margin:16px -14px 0;padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){#modal[open]{animation:none!important}}
