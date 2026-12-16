@@ -68,3 +68,9 @@ body.dark .nic{background:#3b342c}
  @keyframes dock{from{transform:translateY(120%)}to{transform:none}}
  .welcome h1{font-size:44px}
 }
+
+/* Compatibility with V2.1 functional controls */
+.feed>p{display:block}
+.swipewrap .swipeedit,.swipewrap .swipedelete{position:absolute;z-index:0;border-radius:0}
+.swipewrap article{animation:none}
+@media(hover:hover){.swipewrap article:hover{transform:none}}

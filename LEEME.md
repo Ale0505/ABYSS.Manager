@@ -1,25 +1,29 @@
-# ABYSS Manager Web Edition — V2.1
+# ABYSS Manager · V2.4 — reparación de acceso
 
-Código consolidado de las actualizaciones entregadas, no copia del servidor ni de datos reales. Para otra IA: reconstruye y mejora esta SPA privada sin perder funcionalidades. No publiques registros personales ni credenciales. Configura tu URL y clave pública Supabase en app.js; nunca uses service_role en el navegador. Ejecuta supabase.sql en un proyecto nuevo si procede. Mantén RLS por usuario, acceso por correo y contraseña sin registro público. GitHub Pages, sin dominio propio del gestor.
+Actualización del frontend estático para GitHub Pages basada en app.js original de ABYSS-Produccion-V2.1, con el diseño nuevo aportado (HTML, CSS, UI e iconos).
 
-## Diseño
-Organic Luxury: marfil #F8F5EF, arena #E8DECE, travertino #CDBCA4, bronce #A68C65, cacao #68533C, obsidiana #211F1C. Serif editorial, tarjetas redondeadas, animaciones suaves, modo oscuro, responsive iPhone/iPad/Mac, PWA, inputs 16px en móvil. Calendario desplegable abierto al entrar.
+## Instalación desde iPhone
 
-## Requisitos funcionales
-- Inicio: resumen económico, actividad, pedidos, producción, acciones rápidas, avisos, agenda, inventario, evolución y actividad reciente.
-- Pedidos: catálogo o personalizados, múltiples líneas, variantes, precios editables, descuento individual y general en euros o porcentaje, envío, cobros parciales, tareas y progreso, historial, alertas entrega 3 días/hoy/vencido e inactividad 3/7 días. QR privado 50x15 mm.
-- Catálogo independiente de la tienda: categorías, colecciones, fotos, atributos arbitrarios (color, peso, tamaño, material), combinaciones y precio independiente, coste y rentabilidad.
-- Presupuestos: validez 30 días, PDF profesional con ABYSS tipográfico y ola, columnas alineadas, descuentos individuales y generales, conversión a pedido o factura borrador sin duplicados.
-- Facturas: borrador, series anuales F y R, cobros parciales, rectificación e historial protegido; verificar requisitos fiscales antes de emisión real.
-- Producción manual Bambu Lab A1 Mini: cola, prioridad, pedido y bobina, gramos decimales, horas/minutos, inicio y fin previsto, barra y cuenta atrás dinámica, pausa/reanudación, fallos y reimpresión, confirmación manual al finalizar. Sin conexión real con impresora.
-- Finanzas: ingresos cobrados, gastos pagados, cuentas manuales, transferencias, importación sin duplicados, rentabilidad, informes.
-- Calculadora: filamento multicolor, purgas, soportes, electricidad, desgaste, embalaje, mano de obra, extras, margen e IGIC. Reserva de envío 0 EUR.
-- Inventario: bobinas individuales, peso y tara, NFC reutilizable con URL privada, movimientos, reservas, reposición y valoración. Umbral 100 g y 5 unidades.
-- Agenda: vistas semana/mes/día, eventos manuales y derivados de registros, exportación calendario. Avisos configurables.
-- Configuración: datos fiscales, series, métodos de pago, tarifas, exportación y restauración. Gestos izquierda eliminar con confirmación, derecha editar, excepto registros protegidos.
+1. Guarda y descomprime el ZIP en Archivos.
+2. En GitHub, abre el repositorio de ABYSS Manager (no el de la tienda pública).
+3. En la rama y carpeta configuradas para GitHub Pages, sube TODOS los archivos extraídos juntos, sobrescribiendo los archivos de igual nombre. El archivo principal debe llamarse index.html. No subas el ZIP ni la carpeta contenedora.
+4. Confirma los cambios (Commit changes) y espera a que se publique GitHub Pages.
+5. Abre la URL habitual en Safari, recarga y comprueba que la cabecera muestra MANAGER · V2.4 tras el acceso.
 
-## Reglas comerciales
-Canarias 5,20 EUR, gratis desde 29,99 EUR; Península 11,37 EUR, gratis desde 59,99 EUR; Baleares manual; recogida Gran Canaria gratis. Umbral tras descuentos, antes del envío. Descuento general sobre neto tras individuales. No cambiar precios históricos. IGIC 7% configurable, margen objetivo 60%, filamento 16 EUR/kg, electricidad 0,40 EUR/kWh, potencia 120 W, Bizum/transferencia/efectivo, Atlantic/Canary.
+Si la app instalada en la pantalla de inicio conserva una versión anterior, prueba primero la URL directamente en Safari. Si es necesario, vuelve a añadir el acceso directo. No elimines registros ni ejecutes SQL.
 
-## Verificación pendiente
-El código existente es punto de partida, no garantía de que todos los requisitos estén implementados. Revisar cada módulo, persistencia, concurrencia, seguridad, PDF, gestos y Safari iOS. No afirmar cumplimiento fiscal ni notificaciones push reales sin implementación y pruebas. El PDF adjunto es referencia histórica. No incluye datos de Supabase, contraseña ni copia del repositorio remoto.
+## Qué se conserva y qué se corrige
+
+- URL original y clave publicable original de Supabase; no se incluye contraseña ni clave de servicio.
+- Acceso privado, tabla manager_state, identidad por owner y comportamiento de lectura/guardado de V2.1. No hay migraciones ni SQL en este paquete. No se ha conectado al proyecto real, modificado su esquema ni sus filas.
+- Los 12 módulos y la lógica comercial de V2.1 permanecen sin cambios. No se añaden requisitos de fases que no estuvieran programados.
+- Diseño nuevo con sus animaciones, iconos y navegación. Modo oscuro reparado y preferencia local por dispositivo.
+- Corrección de expresiones regulares de la capa visual y compatibilidad CSS de avisos y gestos.
+- Archivo quote-pdf.js con su nombre correcto; versión de recursos actualizada para evitar caché obsoleta. Service worker sin caché de datos o autenticación.
+- Mensaje de error de red más claro. Si persiste, revisar conectividad, estado del proyecto Supabase y despliegue (no borrar la base ni desactivar sus protecciones).
+
+## Comprobaciones y límites
+
+Validación de sintaxis JavaScript, referencias HTML/manifest y coincidencia exacta de URL/clave con V2.1 original. Prueba simulada de fallo de red, reintento de sesión, lectura por owner sin escrituras, generación de vistas de los doce módulos, variantes, panel de producción y modo oscuro. La dependencia PDF y el acceso a Supabase real no se han probado en vivo; tampoco se ha podido ejecutar un navegador completo en este entorno. Se requiere comprobación final en Safari tras publicar.
+
+Los datos y credenciales privadas permanecen en Supabase. Si aparece una cuenta vacía inesperadamente, no crees ni restaures registros: comprueba primero que accediste con el usuario correcto.
